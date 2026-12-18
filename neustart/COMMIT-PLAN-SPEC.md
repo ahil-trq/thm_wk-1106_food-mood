@@ -1,6 +1,6 @@
 # Commit-Plan: Spezifikation ins neue Repo bringen
 
-Der fertige Entwurf liegt im alten Repo auf dem Branch `claude/dazzling-ramanujan-nes4s4` im Ordner `neustart/v2/`. Er hat **genau die Struktur des neuen Repos**. Jede Person übernimmt ihre Dateien, **liest sie vollständig**, passt an, was ihr nicht gefällt, und committet unter **eigenem Namen**.
+Der fertige Entwurf liegt **im neuen Repo** auf dem Branch `claude/spec-entwurf` (Autor „Claude“). Dieser Branch wird **nicht** gemergt. Jede Person holt sich von dort ihre Dateien, **liest sie vollständig**, passt an, was ihr nicht gefällt, und committet sie unter **eigenem Namen** auf `main`. Nach der Übernahme wird der Branch gelöscht.
 
 **Ziel:** Bis **Mo, 4. Jan 2027** ist alles auf `main`. Danach setzt Danish den Tag `v0.1.0-spec` vor dem Review.
 
@@ -11,13 +11,18 @@ Der fertige Entwurf liegt im alten Repo auf dem Branch `claude/dazzling-ramanuja
 ```bash
 # Git-Identität prüfen (Klarname wie in TEAMINFO.md)
 git config --global user.name
-# Entwurf holen (in einen eigenen Ordner, nicht ins neue Repo)
-git clone --branch claude/dazzling-ramanujan-nes4s4 --depth 1 https://github.com/ahil-trq/thm_wk-1106_food-mood.git entwurf
-# Neues Repo klonen
 git clone https://github.com/ahil-trq/thm_wk-1106_food-mood-v2.git
+cd thm_wk-1106_food-mood-v2
 ```
 
-Dateien kopierst du immer von `entwurf/neustart/v2/<pfad>` nach `thm_wk-1106_food-mood-v2/<pfad>`.
+Dateien aus dem Entwurf holst du mit:
+
+```bash
+git fetch origin claude/spec-entwurf
+git checkout origin/claude/spec-entwurf -- <pfad> [<pfad> …]
+```
+
+Danach liegen die Dateien in deinem Arbeitsverzeichnis und sind zum Commit vorgemerkt. Lies sie, ändere sie bei Bedarf und committe.
 
 ## Ablauf pro Arbeitspaket
 
@@ -25,7 +30,7 @@ Dateien kopierst du immer von `entwurf/neustart/v2/<pfad>` nach `thm_wk-1106_foo
 cd thm_wk-1106_food-mood-v2
 git switch main && git pull
 git switch -c docs/<thema>          # z. B. docs/spec-f2
-# Dateien kopieren, LESEN, anpassen
+git checkout origin/claude/spec-entwurf -- <dateien>   # holen, dann LESEN und anpassen
 git add <dateien>
 git commit -m "docs(spec): <was>"   # Englisch, Conventional Commits
 git push -u origin docs/<thema>
@@ -37,11 +42,21 @@ Danach auf GitHub einen Pull Request nach `main` öffnen; **eine andere Person**
 
 ## 1. Danish – zuerst (Grundgerüst), dann P1, B1, E1, E2
 
-Danish macht den **allerersten Commit direkt auf `main`**, damit die anderen darauf aufbauen können:
+Danish macht den **allerersten Commit direkt auf `main`**, damit die anderen darauf aufbauen können. Weil `main` noch nicht existiert:
+
+```bash
+git switch --orphan main
+git fetch origin claude/spec-entwurf
+git checkout origin/claude/spec-entwurf -- README.md TEAMINFO.md .gitignore
+git commit -m "chore: initialize repository with team info and gitignore"
+git push -u origin main
+```
+
+**Danach auf GitHub:** *Settings → General → Default branch* auf `main` umstellen (GitHub hat den zuerst gepushten Branch `claude/spec-entwurf` automatisch zum Standard gemacht). Optional: *Settings → Branches* Schutzregel für `main` (nur per Pull Request).
 
 | # | Dateien | Commit-Message |
 |---|---|---|
-| 1 | `README.md`, `TEAMINFO.md`, `.gitignore` | `chore: initialize repository with team info and gitignore` |
+| 1 | `README.md`, `TEAMINFO.md`, `.gitignore` | (siehe oben) |
 
 Danach eigene Branches:
 
@@ -100,3 +115,4 @@ Das wird spätestens im Walkthrough gefragt, beim Spec-Review vielleicht schon v
 - Der Abschnitt „Eingesetzte KI-Werkzeuge“ in `docs/spec/README.md` sagt, dass jede Person ihren Teil gelesen, abgeglichen und überarbeitet hat. **Das muss stimmen.** Wenn ihr etwas nicht prüft, ändert den Satz entsprechend.
 - Keine Commits mit Datum in der Vergangenheit, kein Committen unter fremdem Namen.
 - Diagramme neu rendern (falls ihr eine `.puml` ändert): PlantUML-Plugin in VS Code oder `java -jar plantuml.jar -tpng -o ../diagrams-png docs/spec/diagrams/<datei>.puml`. Graphviz muss installiert sein.
+- Wenn alle Dateien auf `main` sind: Branch `claude/spec-entwurf` auf GitHub löschen. Prüfen: `git diff origin/claude/spec-entwurf main -- docs/` zeigt nur eure eigenen Änderungen.
