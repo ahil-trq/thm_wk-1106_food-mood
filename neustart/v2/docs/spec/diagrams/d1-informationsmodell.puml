@@ -1,0 +1,56 @@
+@startuml d1-informationsmodell
+!include _style.puml
+hide methods
+skinparam nodesep 60
+skinparam ranksep 70
+
+class UserProfile <<persistent>> {
+  userId : UserId
+  displayName : DisplayName
+  createdAt : Zeitpunkt
+}
+class Restaurant <<persistent>> {
+  osmKey : Text
+  name : Text
+  category : PlaceCategory
+  cuisineGroups : Liste<CuisineGroup>
+  location : GeoPoint
+  openingHours : Text?
+  address : Text?
+}
+class Favorite <<persistent>> {
+  createdAt : Zeitpunkt
+}
+class Review <<persistent>> {
+  stars : Stars
+  comment : ReviewComment?
+  updatedAt : Zeitpunkt
+}
+class SearchRequest <<transient>> {
+  location : GeoPoint
+  mood : Mood?
+  occasion : Occasion?
+  radius : SearchRadius
+  cuisineGroups : Liste<CuisineGroup>
+  onlyOpenNow : Wahrheitswert
+}
+class Recommendation <<transient>> {
+  score : 0..100
+  distanceMeters : Ganzzahl
+  reasons : Liste<RecommendationReason>
+}
+
+UserProfile "1" -down- "0..*" Favorite : markiert
+UserProfile "1" -down- "0..*" Review : schreibt
+Favorite "0..*" -down- "1" Restaurant : betrifft
+Review "0..*" -down- "1" Restaurant : bewertet
+SearchRequest "1" -down- "0..20" Recommendation : ergibt
+Recommendation "0..*" -down- "1" Restaurant : empfiehlt
+UserProfile -[hidden]right- SearchRequest
+
+legend right
+  <<persistent>> dauerhaft gespeichert
+  <<transient>> nur während einer Suche
+  Typen siehe D2
+endlegend
+@enduml

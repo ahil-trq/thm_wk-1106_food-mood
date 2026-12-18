@@ -1,0 +1,36 @@
+@startuml p2-systemkontext
+!include _style.puml
+left to right direction
+skinparam rectangle {
+  BackgroundColor #E3F2FD
+  BorderColor #1565C0
+}
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #37474F
+}
+
+actor "Anwender" as user
+
+rectangle "Food-Mood" as fm {
+  component "Benutzeroberfläche\n(im Browser)" as ui
+  component "Anwendungskern\n(Server)" as core
+  database "Datenhaltung" as db
+}
+
+rectangle "Standortdienst\ndes Browsers\n(NB-02)" as geo #FFFFFF
+rectangle "OpenStreetMap\nOverpass API\n(NB-01)" as osm #FFFFFF
+rectangle "openstreetmap.org\n(NB-03)" as osmorg #FFFFFF
+
+user --> ui : bedient
+ui --> geo : Position
+ui --> core : Suchen, Profil,\nFavoriten, Bewertungen
+core --> db : Profile, Restaurants,\nFavoriten, Bewertungen
+core --> osm : Lokale im Umkreis
+ui ..> osmorg : Verweis
+
+legend right
+  blau: Food-Mood   weiß: Nachbarsysteme (S1)
+  durchgezogen: Datenaustausch   gestrichelt: nur Verweis
+endlegend
+@enduml

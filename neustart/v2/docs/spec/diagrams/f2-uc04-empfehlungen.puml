@@ -1,0 +1,39 @@
+@startuml f2-uc04-empfehlungen
+!include _style.puml
+skinparam ActivityFontSize 12
+
+|Anwender|
+start
+:Stimmung und/oder Anlass wählen;
+:optional Filter setzen
+(Radius, Küche, nur geöffnet);
+:Suche starten;
+|Food-Mood|
+:Eingaben prüfen (D2.10);
+:Lokale im Umkreis bei
+OpenStreetMap abrufen;
+if (OpenStreetMap erreichbar?) then (ja)
+  :Kandidaten filtern (AF-05);
+  :Score und Gründe
+  berechnen (AF-02);
+  :sortieren, die besten 20
+  auswählen;
+  if (Treffer vorhanden?) then (ja)
+    :Empfehlungsliste anzeigen (M-04);
+  else (nein)
+    :Hinweis „Keine Treffer“
+    mit Vorschlag zum Anpassen;
+  endif
+else (nein)
+  :Fehlermeldung anzeigen,
+  Eingaben bleiben erhalten;
+endif
+|Anwender|
+stop
+
+legend right
+  AF-02, AF-05: Anwendungsfunktionen (F3)
+  D2.10: Datentyp SearchRequest
+  M-04: Maske (B1)
+endlegend
+@enduml

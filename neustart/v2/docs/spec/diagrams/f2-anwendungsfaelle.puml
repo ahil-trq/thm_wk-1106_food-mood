@@ -1,0 +1,42 @@
+@startuml f2-anwendungsfaelle
+!include _style.puml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Anwender" as user
+actor "Standortdienst\ndes Browsers" as geo <<System>>
+actor "OpenStreetMap\n(Overpass)" as osm <<System>>
+
+rectangle "Food-Mood" {
+  package "Profil" {
+    usecase "UC-01\nProfil anlegen" as UC01
+    usecase "UC-02\nProfil laden" as UC02
+  }
+  package "Suche" {
+    usecase "UC-03\nStandort festlegen" as UC03
+    usecase "UC-04\nEmpfehlungen anfordern" as UC04
+    usecase "UC-05\nRestaurantdetails ansehen" as UC05
+  }
+  package "Eigene Erfahrungen" {
+    usecase "UC-06\nFavorit umschalten" as UC06
+    usecase "UC-07\nRestaurant bewerten" as UC07
+    usecase "UC-08\nMeine Restaurants ansehen" as UC08
+  }
+}
+
+user --> UC01
+user --> UC02
+user --> UC03
+user --> UC04
+user --> UC05
+user --> UC06
+user --> UC07
+user --> UC08
+UC03 --> geo
+UC04 --> osm
+
+legend right
+  Pfeil vom Anwender: startet den Anwendungsfall
+  Pfeil zum <<System>>: Anwendungsfall nutzt das Nachbarsystem (S1)
+endlegend
+@enduml

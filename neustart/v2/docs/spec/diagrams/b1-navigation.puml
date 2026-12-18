@@ -1,0 +1,29 @@
+@startuml b1-navigation
+!include _style.puml
+hide empty description
+
+state "M-01 Start" as M01
+state "M-02 UserID-Hinweis" as M02
+state "M-03 Suche" as M03
+state "M-04 Empfehlungsliste" as M04
+state "M-05 Restaurantdetails" as M05
+state "M-06 Meine Restaurants" as M06
+
+[*] --> M01 : kein Profil\nauf dem Gerät
+[*] --> M03 : Profil gemerkt\n(UC-02 automatisch)
+M01 --> M02 : Profil anlegen\n(UC-01)
+M02 --> M03 : Ich habe sie notiert
+M01 --> M03 : Profil laden (UC-02)
+M03 --> M04 : Restaurants finden (UC-04)
+M04 --> M03 : Ändern
+M04 --> M05 : Eintrag wählen (UC-05)
+M05 --> M04 : Zurück
+M06 --> M05 : Eintrag wählen (UC-05)
+M05 --> M06 : Zurück
+
+legend right
+  Pfeil: Übergang mit auslösender Aktion
+  Immer erreichbar über die Kopfzeile (ab M-03):
+  „Suche“ → M-03 · „Meine Restaurants“ → M-06 · „Abmelden“ → M-01
+endlegend
+@enduml

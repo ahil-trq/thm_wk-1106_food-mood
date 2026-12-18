@@ -1,0 +1,39 @@
+@startuml f1-geschaeftsprozess
+!include _style.puml
+skinparam ActivityFontSize 12
+
+|Anwender|
+start
+:Hunger / Anlass entsteht;
+note right: A1
+repeat
+  :Situation einschätzen
+  (Stimmung, Anlass);
+  note right: A2
+  :Ort bestimmen;
+  note right: A3
+  |Food-Mood|
+  :Passende Restaurants
+  suchen und sortieren;
+  note right: A4
+  |Anwender|
+  :Vorschläge vergleichen;
+  note right: A5
+repeat while (Passendes dabei?) is (nein) not (ja)
+:Restaurant auswählen
+und hingehen;
+note right: A6
+:Erfahrung festhalten
+(bewerten, merken);
+note right: A7
+|Food-Mood|
+:Erfahrung speichern;
+note right: A8
+stop
+
+legend right
+  Bahn **Anwender**: Tätigkeit des Menschen
+  Bahn **Food-Mood**: vom System unterstützt
+  A1 … A8: Aktivitäten aus Tabelle F1.2
+endlegend
+@enduml

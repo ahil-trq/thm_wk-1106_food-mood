@@ -14,13 +14,15 @@ Wir bauen das Projekt in einem neuen Repository auf und setzen Ihre Hinweise um.
 - nur eine externe Restaurantquelle (OpenStreetMap/Overpass), keine API-Keys im Repository.
 
 Wir würden gerne beide Reviews (Spezifikation und Architektur) wahrnehmen. Unser Plan:
-- Review Spezifikation: ca. <Datum>
-- Review Architektur: ca. <Datum>
-- Abgabe (Tag `v1.0.0`) und Präsentation: ca. <Datum>
+- Review Spezifikation: zwischen Fr, 8. und Fr, 15. Januar 2027
+- Review Architektur: zwischen Fr, 29. Januar und Fr, 5. Februar 2027
+- Abgabe (Tag `v1.0.0`): Fr, 12. März 2027, Präsentation danach
 
 Wäre es möglich, die Termine bereits in diesem Zeitraum durchzuführen? Für mich persönlich wäre ein früher Abschluss wichtig, da ich im Anschluss mein Praktikum beginne.
 
-Den Link zum neuen Repository schicke ich Ihnen, sobald es angelegt ist. Wir arbeiten wieder mit KI-Werkzeugen (Claude Code) und geben das in Spezifikation und Architektur offen an.
+Das neue Repository finden Sie hier: https://github.com/ahil-trq/thm_wk-1106_food-mood-v2
+
+Wir arbeiten wieder mit KI-Werkzeugen (Claude Code) und geben das in Spezifikation und Architektur offen an.
 
 Mit freundlichen Grüßen
 Danish Ahil Tariq

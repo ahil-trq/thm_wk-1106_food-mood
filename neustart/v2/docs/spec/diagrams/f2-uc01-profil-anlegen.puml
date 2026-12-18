@@ -1,0 +1,33 @@
+@startuml f2-uc01-profil-anlegen
+!include _style.puml
+skinparam ActivityFontSize 12
+
+|Anwender|
+start
+:Anzeigenamen eingeben;
+:„Profil anlegen“ wählen;
+|Food-Mood|
+if (Anzeigename gültig? (D2.2)) then (ja)
+  :UserID erzeugen (AF-01);
+  :Profil speichern;
+  :UserID auf dem Gerät merken;
+  :UserID mit Hinweis
+  zum Notieren anzeigen (M-02);
+  |Anwender|
+  :UserID notieren und
+  Hinweis bestätigen;
+  |Food-Mood|
+  :Suchmaske anzeigen (M-03);
+else (nein)
+  :Feld markieren,
+  Hinweis anzeigen;
+endif
+|Anwender|
+stop
+
+legend right
+  AF-01: Anwendungsfunktion (F3)
+  D2.2: Datentyp DisplayName
+  M-02, M-03: Masken (B1)
+endlegend
+@enduml

@@ -95,12 +95,14 @@ Die Probleme in Version 1 waren Timeouts/429 des öffentlichen Servers. Gegenma�
 4. Eigener `User-Agent` (Nutzungsbedingungen von OSM).
 5. Für die Präsentation: Demo-Städte vorab einmal suchen → Cache ist gefüllt.
 
-### 3.3 Deployment – Entscheidung nötig
+### 3.3 Deployment (entschieden: Render)
 
-| Umgebung | Vorschlag |
+| Umgebung | Aufbau |
 |---|---|
-| **Dev** (Pflicht) | `docker compose up` auf jedem Laptop. Läuft ohne Konto, ohne Key. |
-| **Prod** (Prof wünscht Beschreibung) | **Option A (empfohlen):** kleiner VPS (z. B. Hetzner CX22, ca. 4–5 €/Monat) mit **derselben** Compose-Datei + Caddy für HTTPS; Domain `foodmood-thm.de` per DNS-A-Record auf den VPS. Dev und Prod sind fast identisch → einfach zu erklären.<br>**Option B (kostenlos):** Render (Backend als Docker-Image, schläft nach Inaktivität) + Neon PostgreSQL (Free Tier) + Frontend statisch bei All-Inkl. Mehr Teile, mehr CORS-Konfiguration.<br>**Option C:** Kein Prod, nur Dev ausführlich – laut Fazit des Profs möglich, laut A07-Feedback aber Punktverlust. |
+| **Dev** | `docker compose up` auf jedem Laptop: Container `db` (PostgreSQL), `backend`, `frontend`. Ohne Konto, ohne Key. |
+| **Prod** | **Render Static Site** (Frontend-Build) + **Render Web Service** (Backend als Docker-Image aus demselben Dockerfile) + **Neon** (PostgreSQL, Free Tier – die kostenlose Render-Datenbank läuft nach 30 Tagen ab und wäre vor der Abgabe weg). Die Domain `foodmood-thm.de` bleibt bei All-Inkl, dort wird nur ein **CNAME** auf die Render Static Site gesetzt. |
+
+Bekannter Nachteil (kommt in die ADR): Der kostenlose Render Web Service schläft nach 15 Minuten ohne Anfrage ein, die erste Anfrage dauert dann bis zu ca. 1 Minute. Vor der Präsentation einmal aufrufen.
 
 ### 3.4 Code-Struktur = Bausteinsicht (A05)
 
@@ -226,21 +228,23 @@ Jede Person besitzt einen fachlichen Schnitt von der Spec bis in den Code. So ka
 
 ---
 
-## 8. Zeitplan (Vorschlag, abhängig vom Termin mit dem Prof)
+## 8. Zeitplan
 
-| Woche | Inhalt | Ergebnis |
+| Zeitraum | Inhalt | Ergebnis |
 |---|---|---|
-| 1 | Repo + TEAMINFO, **Spezifikation** komplett, Code-Gerüst + Docker läuft | Tag `v0.1.0-spec` → **Review 1** mit Prof |
-| 2 | **Architektur** komplett, Backend-Module + Tests | Tag `v0.2.0-arch` → **Review 2** mit Prof |
-| 3 | Frontend, Prod-Deployment, INSTALL.md, Doku an Code angleichen, Präsentation + Walkthrough üben | Tag `v1.0.0` → Abgabe-Mail, Präsentationstermin |
+| bis Mo, 4. Jan 2027 | Repo + TEAMINFO, Spezifikation (Entwurf von Claude) lesen, anpassen, selbst committen | Spec auf `main` |
+| Fr, 8. – Fr, 15. Jan 2027 | **Review 1: Spezifikation** | Tag `v0.1.0-spec` |
+| bis Fr, 22. Jan 2027 | Architektur, Code-Gerüst, Docker-Setup | |
+| Fr, 29. Jan – Fr, 5. Feb 2027 | **Review 2: Architektur** | Tag `v0.2.0-arch` |
+| Feb – Anfang März 2027 | Implementierung, Tests, Render-Deployment, INSTALL.md, Doku an Code angleichen | |
+| **Fr, 12. März 2027** | **Abgabe** | Tag `v1.0.0` + Abgabe-Mail |
+| danach | Präsentation + Code-Walkthrough | |
 
-Der Prof hat angeboten, beide Reviews zu machen – unbedingt annehmen. Feedback aus Review 1 fließt vor Review 2 in die Spec ein.
-
----
+Die Feedbacks aus Review 1 und 2 fließen jeweils sofort ein.
 
 ## 9. Sofort-To-dos
 
 - [ ] **Geoapify-Key widerrufen.** Er steht im alten öffentlichen Repo in der Git-Historie (`backend/.env.example`). Im Geoapify-Konto den Key löschen bzw. das Projekt deaktivieren. Das alte Repo am besten auf privat stellen oder archivieren.
 - [ ] Mail an den Prof (Entwurf in `MAIL-ENTWURF.md`).
-- [ ] Deployment-Option (3.3) entscheiden.
-- [ ] Neues Repo anlegen und Link schicken, damit ich darin arbeiten kann.
+- [x] Deployment-Option (3.3) entscheiden → Render.
+- [x] Neues Repo angelegt: `ahil-trq/thm_wk-1106_food-mood-v2`.

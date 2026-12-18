@@ -1,0 +1,29 @@
+' Gemeinsamer Stil fuer alle Diagramme der Spezifikation
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam roundCorner 8
+skinparam ArrowColor #37474F
+skinparam ArrowFontSize 12
+skinparam backgroundColor #FFFFFF
+skinparam ActorBorderColor #37474F
+skinparam ActorBackgroundColor #FFFFFF
+skinparam UsecaseBorderColor #1565C0
+skinparam UsecaseBackgroundColor #E3F2FD
+skinparam RectangleBorderColor #37474F
+skinparam ClassBorderColor #37474F
+skinparam ClassBackgroundColor #FAFAFA
+skinparam ClassHeaderBackgroundColor #E3F2FD
+skinparam ActivityBorderColor #37474F
+skinparam ActivityBackgroundColor #E3F2FD
+skinparam ActivityDiamondBackgroundColor #FFF8E1
+skinparam ActivityDiamondBorderColor #37474F
+skinparam PartitionBorderColor #90A4AE
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #BDBDBD
+skinparam LegendBackgroundColor #FAFAFA
+skinparam LegendBorderColor #BDBDBD
+skinparam LegendFontSize 11
+skinparam StateBorderColor #37474F
+skinparam StateBackgroundColor #E3F2FD
+hide circle
